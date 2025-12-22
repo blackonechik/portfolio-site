@@ -149,57 +149,6 @@ function enableSwiper() {
     });
 }
 
-function enableFeedback() {
-    const name = document.getElementById('name');
-    const email = document.getElementById('email');
-    const subject = document.getElementById('subject');
-    const message = document.getElementById('message');
-    const btn = document.getElementById('js-feedback-btn');
-    const inputs = [name, email, subject, message];
-
-    btn.addEventListener(`click`, async (e) => {
-        e.preventDefault();
-
-        // const responseCaptcha = grecaptcha.getResponse();
-        // if (responseCaptcha == 0) {
-        //     pushNotify(`error`, `Error!`, `You did not pass the CAPTCHA check properly`);
-        //     return
-        // }
-
-        if (!inputs.some(input => input.value === ``)) {
-            const response = await sendFeedback({
-                name: name.value,
-                email: email.value,
-                subject: subject.value,
-                message: message.value,
-            });
-
-            if (response.ok) {
-                pushNotify(`success`, `Successfully!`, `Your request has been sent`);
-                inputs.forEach(input => input.value = ``)
-            } else {
-                pushNotify(`error`, `Error!`, `The server is not responding`);
-            }
-
-        } else {
-            pushNotify(`error`, `Error!`, `The input fields are empty`);
-        }
-
-    })
-}
-
-function sendFeedback(msg) {
-    const ENDPOINT_URL = `https://portfilio-backend.onrender.com/send/`;
-
-    return fetch(ENDPOINT_URL, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(msg),
-    })
-}
-
 function addRedirectToButtons() {
     const buttons = document.querySelectorAll(`.js-contact-btn`);
     buttons.forEach(btn => btn.addEventListener(`click`, (e) => {
@@ -271,7 +220,6 @@ export default function portfolioApp() {
     addRedirectToButtons();
     enableSwiper();
     enableTypeIt();
-    enableFeedback();
     enableCursor();
     enableThemeSwitch();
 }

@@ -112,6 +112,13 @@ img {
     padding: 40px 0;
 }
 
+.link {
+    font-style: italic;
+    font-weight: 800;
+    font-size: 20px;
+    color: rgb(10, 140, 247);
+}
+
 .visually-hidden {
     position: absolute !important;
     clip: rect(1px 1px 1px 1px);
@@ -618,30 +625,8 @@ img {
 
 /* feedback */
 
-.form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.form__input,
-.form__textarea {
-    width: 100%;
-    padding: 12px 19px;
-    color: var(--base-white);
-    outline: none;
-    border: 1px solid var(--base-white);
-    border-radius: 4px;
-    background-color: transparent;
-}
-
-.form__captcha {
-    margin: 0 auto;
-}
-
-.btn_form {
-    padding: 12px 95px;
-    font-size: 20px;
+.btn_feedback {
+    margin: 10px 0;
 }
 
 /* footer */
