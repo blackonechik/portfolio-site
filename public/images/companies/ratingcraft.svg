@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cloud silhouette: a union of three overlapping discs and a rounded base. -->
+  <g fill="#0b0b0c">
+    <circle cx="128" cy="92" r="56" />
+    <circle cx="74" cy="128" r="42" />
+    <circle cx="182" cy="128" r="42" />
+    <rect x="70" y="114" width="116" height="58" rx="29" />
+  </g>
+  <!-- Inner rounded square, carved out with a light hairline. -->
+  <rect x="96" y="130" width="64" height="64" rx="17" fill="#0b0b0c" stroke="#f2f1ee" stroke-width="5" />
+  <!-- Lightning bolt. -->
+  <path d="M139 138 112 173h15l-6 23 29-38h-16z" fill="#f2f1ee" />
+</svg>
