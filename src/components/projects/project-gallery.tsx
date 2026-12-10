@@ -136,7 +136,7 @@ export default function ProjectGallery({
         aria-label={`Галерея проекта «${title}»`}
         className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {slides.map(({ src, index, portrait }) => (
+        {slides.map(({ src, index, portrait }, position) => (
           <button
             key={src}
             data-slide
@@ -162,8 +162,8 @@ export default function ProjectGallery({
               className="absolute inset-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/60 via-black/0 to-black/0 p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
             >
               <span className="hud-label text-white/85">
-                {String(index + 1).padStart(2, "0")} /{" "}
-                {String(images.length).padStart(2, "0")}
+                {String(position + 1).padStart(2, "0")} /{" "}
+                {String(slides.length).padStart(2, "0")}
               </span>
               <span className="flex h-8 w-8 items-center justify-center border border-white/30 bg-black/40 text-white">
                 <MaximizeIcon className="h-3.5 w-3.5" />

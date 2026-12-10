@@ -15,7 +15,7 @@ export default function ContactsPage() {
         </h1>
       </div>
 
-      <section className="grid gap-6 border-t border-line px-6 py-8 md:grid-cols-3 md:px-10">
+      <section className="grid grid-cols-1 gap-6 border-t border-line px-6 py-8 md:grid-cols-3 md:px-10">
         {[
           ["Telegram", "@blackonechik", "https://t.me/blackonechik"],
           ["Email", "surnin.vladislav@gmail.com", "mailto:surnin.vladislav@gmail.com"],
@@ -23,7 +23,9 @@ export default function ContactsPage() {
         ].map(([label, value, href]) => (
           <a key={label} href={href} className="contact-link group block border border-line bg-bg-raised p-6 transition-colors hover:border-accent-ink focus-visible:border-accent-ink">
             <p className="contact-link__text hud-label text-faint">{label}</p>
-            <p className="contact-link__text mt-4 text-lg text-ink-strong">{value}</p>
+            <p className="contact-link__text mt-4 break-all text-lg text-ink-strong">
+              {value}
+            </p>
           </a>
         ))}
       </section>

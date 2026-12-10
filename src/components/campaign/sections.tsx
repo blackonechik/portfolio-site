@@ -87,7 +87,7 @@ export function TipGrid({
   return (
     <ol
       data-reveal-group
-      className={`grid gap-px border-t border-line bg-line ${
+      className={`grid grid-cols-1 gap-px border-t border-line bg-line ${
         columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
       }`}
     >

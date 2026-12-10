@@ -31,7 +31,7 @@ export default function CompanyMark({
 }: CompanyMarkData & { size?: "sm" | "md" | "lg" }) {
   const box =
     size === "lg"
-      ? "h-16 min-w-[4rem] max-w-[10rem] px-2"
+      ? "h-10 min-w-[2.5rem] max-w-[4.5rem] px-1.5 sm:h-16 sm:min-w-16 sm:max-w-[10rem] sm:px-2"
       : size === "sm"
         ? "h-9 min-w-[2.25rem] max-w-[5rem] px-1.5"
         : "h-11 min-w-[2.75rem] max-w-[7rem] px-2";

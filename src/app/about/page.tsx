@@ -9,7 +9,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-[1280px] border-x border-line bg-bg">
-      <div className="grid gap-10 px-6 py-16 md:px-10 md:py-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
+      <div className="grid grid-cols-1 gap-10 px-6 py-16 md:px-10 md:py-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
         <div>
           <p className="hud-label text-faint">Обо мне</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-none tracking-[-0.05em] text-ink-strong md:text-6xl">
@@ -43,7 +43,7 @@ export default function AboutPage() {
         </figure>
       </div>
 
-      <section className="grid gap-6 border-t border-line px-6 py-8 md:grid-cols-3 md:px-10">
+      <section className="grid grid-cols-1 gap-6 border-t border-line px-6 py-8 md:grid-cols-3 md:px-10">
         {[
           ["Чужой код и legacy", "Аудит, рефакторинг, миграции. Разбираюсь в системе на 1С-Битрикс и в корпоративном портале, который работает и останавливать его нельзя."],
           ["Полный цикл", "Flutter-клиент, Laravel API, Docker, CI/CD и серверы. В мобильном продукте веду и клиент, и бэкенд; в мониторинге серверов — всю инфраструктуру."],

@@ -83,10 +83,10 @@ export default function ExperienceTimeline({
                 aria-expanded={isOpen}
                 aria-controls={`experience-panel-${index}`}
                 className={`relative flex w-full flex-col gap-4 text-left transition-[padding] duration-500 ease-out focus-visible:outline-offset-[-3px] sm:flex-row sm:items-start sm:justify-between ${
-                  isOpen ? "p-7 sm:p-10" : "p-4 sm:p-5"
+                  isOpen ? "p-5 sm:p-10" : "p-4 sm:p-5"
                 }`}
               >
-                <div className="flex min-w-0 items-start gap-4">
+                <div className="flex min-w-0 flex-wrap items-start gap-x-4 gap-y-3 lg:flex-nowrap">
                   <span
                     className={`hud-label pt-1 transition-colors duration-300 ${
                       isOpen ? "text-accent-ink" : "text-faint"
@@ -95,11 +95,11 @@ export default function ExperienceTimeline({
                     {number}
                   </span>
                   <CompanyMark {...entry} size={isOpen ? "lg" : "sm"} />
-                  <div className="min-w-0">
+                  <div className="w-full min-w-0 lg:w-auto lg:flex-1">
                     <p className="hud-label text-faint">{entry.company}</p>
                     <h3
                       className={`mt-2 font-display font-medium leading-[0.95] tracking-[-0.03em] text-ink-strong transition-[font-size] duration-500 ease-out ${
-                        isOpen ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl"
+                        isOpen ? "text-xl sm:text-5xl" : "text-xl sm:text-2xl"
                       }`}
                     >
                       {entry.role}

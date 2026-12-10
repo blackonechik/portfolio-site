@@ -69,7 +69,7 @@ export default function Home() {
         </div>
         <div
           data-reveal-group
-          className="grid gap-px border-t border-line bg-line sm:grid-cols-2 xl:grid-cols-3"
+          className="grid grid-cols-1 gap-px border-t border-line bg-line sm:grid-cols-2 xl:grid-cols-3"
         >
           {featuredProjects.map((project, index) => (
             <ProjectLineupCard
@@ -144,7 +144,7 @@ export default function Home() {
               return (
                 <section
                   key={group.title}
-                  className="grid gap-4 border-b border-line py-6 last:border-b-0 md:grid-cols-[150px_1fr] md:gap-8"
+                  className="grid grid-cols-1 gap-4 border-b border-line py-6 last:border-b-0 md:grid-cols-[150px_1fr] md:gap-8"
                 >
                   <h3 className="hud-label pt-1 text-faint">{group.title}</h3>
                   <div className="min-w-0">

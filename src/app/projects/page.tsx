@@ -21,7 +21,7 @@ export default function ProjectsPage() {
 
       <section
         data-reveal-group
-        className="grid gap-px border-t border-line bg-line sm:grid-cols-2 xl:grid-cols-3"
+        className="grid grid-cols-1 gap-px border-t border-line bg-line sm:grid-cols-2 xl:grid-cols-3"
       >
         {visibleProjects.map((project, index) => (
           <ProjectLineupCard

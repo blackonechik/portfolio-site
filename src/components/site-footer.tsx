@@ -6,7 +6,7 @@ export default function SiteFooter() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto max-w-[1280px] border-x border-line">
-        <div className="grid gap-px bg-line md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-px bg-line md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr]">
           <div className="bg-bg p-6 md:col-span-3 md:p-10 lg:col-span-1">
             <Logo
               markClassName="h-6 w-6"

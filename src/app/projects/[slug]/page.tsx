@@ -156,10 +156,10 @@ export default async function ProjectDetailPage({
 
           <div className="mt-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="hud-label flex items-center gap-2 text-faint">
+              <p className="hud-label flex items-start gap-2 text-faint">
                 <span
                   aria-hidden
-                  className="h-1.5 w-1.5 shrink-0"
+                  className="mt-[0.45em] h-1.5 w-1.5 shrink-0"
                   style={{ backgroundColor: from }}
                 />
                 {project.category}
@@ -314,7 +314,7 @@ export default async function ProjectDetailPage({
         </aside>
       </section>
 
-      <section className="grid gap-6 border-t border-line px-6 py-8 md:grid-cols-2 md:px-10">
+      <section className="grid grid-cols-1 gap-6 border-t border-line px-6 py-8 md:grid-cols-2 md:px-10">
         <Panel
           icon={<TargetIcon aria-hidden className="h-[18px] w-[18px]" />}
           label="Контекст и вызов"

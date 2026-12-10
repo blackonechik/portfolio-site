@@ -15,7 +15,7 @@ export default function ProjectLineupCard({
     <Link
       href={`/projects/${project.slug}`}
       data-reveal
-      className="group relative flex h-full flex-col bg-bg"
+      className="group relative flex h-full min-w-0 flex-col bg-bg"
     >
       <span
         aria-hidden
@@ -29,7 +29,9 @@ export default function ProjectLineupCard({
         >
           {index}
         </span>
-        <p className="hud-label truncate text-faint">{project.category}</p>
+        <p className="hud-label min-w-0 truncate text-faint">
+          {project.category}
+        </p>
       </div>
       {project.image && (
         <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-sunken">

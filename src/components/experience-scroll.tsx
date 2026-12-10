@@ -118,7 +118,7 @@ export default function ExperienceScroll({
             </span>
 
             <div
-              className={`relative flex items-center gap-3 transition-[padding] duration-500 ease-out sm:gap-4 ${
+              className={`relative flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 transition-[padding] duration-500 ease-out sm:gap-4 lg:flex-nowrap ${
                 isActive ? "p-6 sm:p-8" : "p-4 sm:p-5"
               }`}
             >
@@ -130,17 +130,17 @@ export default function ExperienceScroll({
                 {number}
               </span>
               <CompanyMark {...entry} size={isActive ? "lg" : "sm"} />
-              <div className="min-w-0 flex-1">
+              <div className="order-3 w-full min-w-0 lg:order-none lg:w-auto lg:flex-1">
                 <p className="hud-label text-faint">{entry.company}</p>
                 <h3
-                  className={`mt-1 truncate font-display font-medium leading-[0.95] tracking-[-0.03em] text-ink-strong transition-[font-size] duration-500 ease-out ${
+                  className={`mt-1 break-words font-display font-medium leading-[0.95] tracking-[-0.03em] text-ink-strong transition-[font-size] duration-500 ease-out lg:truncate ${
                     isActive ? "text-2xl sm:text-4xl" : "text-base sm:text-xl"
                   }`}
                 >
                   {entry.role}
                 </h3>
               </div>
-              <div className="flex shrink-0 items-center gap-3">
+              <div className="order-2 ml-auto flex shrink-0 items-center gap-3 lg:order-none lg:ml-0">
                 <p
                   className={`hud-label hidden transition-colors duration-300 sm:block ${
                     isActive ? "text-accent-ink" : "text-muted"
