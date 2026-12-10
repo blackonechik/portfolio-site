@@ -4,6 +4,7 @@ import { Button } from "@/components/ui";
 import HeroMasthead, { HeroScrim } from "./hero-wordmark";
 import HeroGalaxy from "./hero-galaxy";
 import type { GalaxyVariant } from "./hero-galaxy-tunables";
+import { visibleProjects } from "@/lib/portfolio-data";
 
 export const HERO_LINK_CLASSES =
   "text-ink underline decoration-line-strong underline-offset-4 hover:decoration-current";
@@ -134,12 +135,17 @@ export default function Hero() {
       }
       note={
         <>
-          Работаю с frontend, backend и инфраструктурой. От интерфейсов и
-          бизнес-логики до баз данных, CI/CD и серверов.
+          Корпоративные порталы ВСК и Итэлмы, мобильный продукт на Flutter,
+          инфраструктура на Python и Next.js. Берусь и за новый код, и за чужой
+          legacy.
         </>
       }
       githubHref="https://t.me/blackonechik"
-      facts={["3+ года в разработке", "Веб и мобильные", "Фронтенд и бэкенд", "Linux / DevOps / CI/CD"]}
+      facts={[
+        "4 года в разработке",
+        `${visibleProjects.length} проектов в портфолио`,
+        "ВСК · Итэлма · Kaino",
+      ]}
     />
   );
 }

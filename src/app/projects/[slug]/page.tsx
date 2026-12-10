@@ -5,20 +5,42 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeftIcon,
   ArrowUpRightIcon,
+  BugIcon,
   CalendarDaysIcon,
+  ClockIcon,
   CodeIcon,
+  FolderIcon,
+  GaugeIcon,
   GlobeIcon,
+  HardDriveIcon,
   LayoutListIcon,
   LayersIcon,
+  SmartphoneIcon,
   TargetIcon,
+  TerminalIcon,
   TrendingUpIcon,
   UserRoundIcon,
+  UsersIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui";
 import TechnologyChip from "@/components/technology-chip";
 import ProjectCover from "@/components/projects/project-cover";
 import ProjectGallery from "@/components/projects/project-gallery";
 import { projectShots, visibleProjects } from "@/lib/portfolio-data";
+import type { MetricIcon } from "@/lib/portfolio-data";
+
+/** Metric keys → icons, so the data stays free of JSX. */
+const METRIC_ICONS: Record<MetricIcon, ReactNode> = {
+  time: <ClockIcon aria-hidden className="h-5 w-5" />,
+  platform: <SmartphoneIcon aria-hidden className="h-5 w-5" />,
+  scope: <LayersIcon aria-hidden className="h-5 w-5" />,
+  team: <UsersIcon aria-hidden className="h-5 w-5" />,
+  storage: <HardDriveIcon aria-hidden className="h-5 w-5" />,
+  speed: <GaugeIcon aria-hidden className="h-5 w-5" />,
+  files: <FolderIcon aria-hidden className="h-5 w-5" />,
+  bugs: <BugIcon aria-hidden className="h-5 w-5" />,
+  command: <TerminalIcon aria-hidden className="h-5 w-5" />,
+};
 
 export async function generateStaticParams() {
   return visibleProjects.map((project) => ({ slug: project.slug }));
@@ -128,7 +150,7 @@ export default async function ProjectDetailPage({
             href="/projects"
             className="hud-label inline-flex items-center gap-1.5 text-faint transition-colors hover:text-ink"
           >
-            <ArrowLeftIcon aria-hidden className="h-4 w-4" />
+            <ArrowLeftIcon aria-hidden className="h-5 w-5" />
             Назад
           </Link>
 
@@ -152,10 +174,32 @@ export default async function ProjectDetailPage({
           </div>
 
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">
-            {project.description}
+            {project.shortDescription}
           </p>
         </div>
       </div>
+
+      {/* Outcomes come before the screenshots: numbers sell, galleries confirm. */}
+      {project.metrics?.length ? (
+        <section
+          aria-label="Эффект проекта"
+          className="flex flex-col gap-px border-t border-line bg-line sm:flex-row"
+        >
+          {project.metrics.map((metric) => (
+            <div key={metric.label} className="flex-1 bg-bg px-6 py-6 md:px-10">
+              <span className="text-accent-ink">
+                {METRIC_ICONS[metric.icon ?? "scope"]}
+              </span>
+              <p className="mt-3 font-display text-2xl leading-none tracking-[-0.03em] text-ink-strong md:text-3xl">
+                {metric.value}
+              </p>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
+                {metric.label}
+              </p>
+            </div>
+          ))}
+        </section>
+      ) : null}
 
       <section
         className={`grid gap-6 border-t border-line px-6 py-8 md:px-10 ${
@@ -228,6 +272,32 @@ export default async function ProjectDetailPage({
               </span>
               <span className="mt-1 block">{project.period ?? "—"}</span>
             </li>
+            {project.scope?.team && (
+              <li>
+                <span className="flex items-center gap-2 font-medium text-ink">
+                  <UsersIcon
+                    aria-hidden
+                    className="h-[18px] w-[18px]"
+                    style={{ color: from }}
+                  />
+                  Команда
+                </span>
+                <span className="mt-1 block">{project.scope.team}</span>
+              </li>
+            )}
+            {project.scope?.ownership && (
+              <li>
+                <span className="flex items-center gap-2 font-medium text-ink">
+                  <TargetIcon
+                    aria-hidden
+                    className="h-[18px] w-[18px]"
+                    style={{ color: to }}
+                  />
+                  Моя зона
+                </span>
+                <span className="mt-1 block">{project.scope.ownership}</span>
+              </li>
+            )}
           </ul>
 
           <div className="mt-6 border-t border-line pt-5">
@@ -247,14 +317,19 @@ export default async function ProjectDetailPage({
       <section className="grid gap-6 border-t border-line px-6 py-8 md:grid-cols-2 md:px-10">
         <Panel
           icon={<TargetIcon aria-hidden className="h-[18px] w-[18px]" />}
-          label="Контекст и задача"
+          label="Контекст и вызов"
           accent={accent}
         >
-          <p>{project.description}</p>
-          <p className="mt-3">
-            В работе важно было не только быстро собрать интерфейс, но и
-            выстроить архитектуру, процессы и стабильность продукта вокруг него.
-          </p>
+          {project.client && <p>{project.client}</p>}
+          {project.challenge?.length ? (
+            <ul className="mt-4 list-disc space-y-2 pl-5">
+              {project.challenge.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3">{project.description}</p>
+          )}
           {project.attribution && (
             <p className="mt-5 border-t border-line pt-4">
               {project.attribution}
@@ -264,7 +339,7 @@ export default async function ProjectDetailPage({
 
         <Panel
           icon={<LayoutListIcon aria-hidden className="h-[18px] w-[18px]" />}
-          label="Что я делал"
+          label="Что я сделал и почему так"
           accent={accent}
         >
           <ul className="list-disc space-y-2 pl-5">
@@ -278,7 +353,7 @@ export default async function ProjectDetailPage({
       <section className="border-t border-line px-6 py-8 md:px-10">
         <Panel
           icon={<TrendingUpIcon aria-hidden className="h-[18px] w-[18px]" />}
-          label="Результат"
+          label="Эффект"
           accent={accent}
         >
           <p className="max-w-3xl">{project.result}</p>

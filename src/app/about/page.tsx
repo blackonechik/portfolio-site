@@ -17,13 +17,13 @@ export default function AboutPage() {
           </h1>
           <div className="mt-8 max-w-3xl text-lg leading-relaxed text-muted">
             <p>
-              Я Владислав, Fullstack-разработчик. Занимаюсь созданием и развитием веб-приложений, корпоративных систем и мобильных продуктов.
+              Я Владислав, Fullstack-разработчик. Работаю с продуктом целиком: интерфейс, серверная часть, базы данных и инфраструктура — в одних руках.
             </p>
             <p className="mt-4">
-              В работе мне важно понимать продукт целиком: от интерфейсов и серверной части до процессов деплоя, хранения данных и поддержки уже работающих систем.
+              Начинал с QA и администрирования Linux-серверов, поэтому смотрю на систему глазами того, кто будет её ломать: где она упадёт, что не выдержит нагрузки и что сломается на следующем релизе.
             </p>
             <p className="mt-4">
-              Участвовал в проектах для образовательных платформ, страховых компаний, корпоративных порталов и мобильных приложений. Есть опыт не только разработки нового функционала, но и работы с существующим кодом: аудит, рефакторинг, миграции, исправление ошибок и оптимизация производительности.
+              Сильнее всего там, где нужно разобраться в существующем коде: аудит, рефакторинг, миграции, legacy. В Kaino сократил хранилище на 62% и ускорил загрузку видео втрое, в Итэлме закрыл 50+ ошибок после тестирования и сократил деплой с 15 минут до 2.
             </p>
           </div>
         </div>
@@ -43,20 +43,24 @@ export default function AboutPage() {
         </figure>
       </div>
 
-      <section className="grid gap-6 border-t border-line px-6 py-8 md:grid-cols-2 md:px-10 xl:grid-cols-3">
+      <section className="grid gap-6 border-t border-line px-6 py-8 md:grid-cols-3 md:px-10">
         {[
-          ["Frontend", "Интерфейсы, UX-логика, React, Next.js, Angular и адаптивная вёрстка."],
-          ["Backend", "API, бизнес-логика, базы данных, интеграции и работа с внутренними сервисами."],
-          ["Mobile", "Flutter, мобильные продукты, push-уведомления и логика пользовательских сценариев."],
-          ["Databases", "MySQL, PostgreSQL, MongoDB, Redis и проектирование структуры данных."],
-          ["Infrastructure", "Linux, Docker, CI/CD, dev-стенды, деплой и техническая поддержка."],
-          ["Tools", "Sentry, AppMetrica, Firebase, Auth.js, Zustand, TanStack Query и TypeORM."],
+          ["Чужой код и legacy", "Аудит, рефакторинг, миграции. Разбираюсь в системе на 1С-Битрикс и в корпоративном портале, который работает и останавливать его нельзя."],
+          ["Полный цикл", "Flutter-клиент, Laravel API, Docker, CI/CD и серверы. В мобильном продукте веду и клиент, и бэкенд; в мониторинге серверов — всю инфраструктуру."],
+          ["Стабильность в проде", "Sentry и AppMetrica, dev-стенды и автодеплой: проблемы видны до жалоб пользователей, а не после."],
         ].map(([title, text]) => (
           <div key={title} className="border border-line bg-bg-raised p-6">
             <p className="hud-label text-faint">{title}</p>
             <p className="mt-4 text-base leading-relaxed text-muted">{text}</p>
           </div>
         ))}
+      </section>
+
+      <section className="border-t border-line px-6 py-8 md:px-10">
+        <p className="hud-label text-faint">Стек</p>
+        <p className="mt-3 max-w-4xl leading-relaxed text-muted">
+          TypeScript, React, Next.js, Angular, Node.js, NestJS, PHP, Laravel, Python, Flutter, MySQL, PostgreSQL, MongoDB, Redis, Docker, Linux, GitLab CI/CD, S3, Sentry, AppMetrica, Firebase, 1С-Битрикс.
+        </p>
       </section>
 
       <section className="border-t border-line px-6 py-10 md:px-10">

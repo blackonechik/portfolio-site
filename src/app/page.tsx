@@ -121,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="experience" className="border-t border-line bg-bg">
+      <section id="stack" className="border-t border-line bg-bg">
         <div className="mx-auto max-w-[1280px] border-x border-line px-6 py-20 md:px-10 md:py-28">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
@@ -213,7 +213,7 @@ export default function Home() {
         id="cooperation"
         eyebrow="Открыт к сотрудничеству"
         title={<>Создавайте <span className="text-accent-ink">вместе со мной</span>.</>}
-        lede="Есть интересный проект или сложная задача? Напишите мне — обсудим идею и вместе найдём лучший путь к результату."
+        lede="Ищете разработчика в команду или подрядчика на проект? Напишите — обсудим задачу, сроки и формат работы."
       >
         <Button href="https://t.me/blackonechik" external target="_blank" rel="noopener noreferrer" size="lg">
           <SendIcon aria-hidden className="h-4 w-4" />
